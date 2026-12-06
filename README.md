@@ -1,0 +1,2 @@
+# jyotirguru
+Marathi Kundli App 🕉️`

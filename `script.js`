@@ -1,0 +1,92 @@
+// कुंडली जनरेट करा
+function generateKundli() {
+    const name = document.getElementById('name').value;
+    const dob = document.getElementById('dob').value;
+    const tob = document.getElementById('tob').value;
+    const pob = document.getElementById('pob').value;
+
+    if (!name || !dob || !tob || !pob) {
+        alert('कृपया सर्व माहिती भरा!');
+        return;
+    }
+
+    // येथे खरी ज्योतिष गणना होऊ शकते. आपण सध्या साधे उदाहरण वापरू.
+    const rashi = getRashi(dob); // जन्मतारखेवरून राशी
+    const planets = ['सूर्य', 'चंद्र', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+    const remedies = getLalKitabRemedies(rashi);
+
+    document.getElementById('kundliDetails').innerHTML = `
+        <p><strong>नाव:</strong> ${name}</p>
+        <p><strong>जन्म:</strong> ${dob} ${tob} (${pob})</p>
+        <p><strong>राशी:</strong> ${rashi}</p>
+        <p><strong>ग्रह स्थिती (उदाहरण):</strong> ${planets.join(', ')}</p>
+    `;
+
+    document.getElementById('remedies').innerHTML = remedies.map(r => `✔ ${r}`).join('<br>');
+
+    document.getElementById('kundliResult').style.display = 'block';
+}
+
+// साधी राशी निश्चिती (जन्मतारखेवरून - फक्त उदाहरण)
+function getRashi(dateStr) {
+    const date = new Date(dateStr);
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return 'मेष';
+    if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return 'वृषभ';
+    if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return 'मिथुन';
+    if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return 'कर्क';
+    if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return 'सिंह';
+    if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return 'कन्या';
+    if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return 'तूळ';
+    if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return 'वृश्चिक';
+    if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return 'धनु';
+    if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return 'मकर';
+    if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return 'कुंभ';
+    if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return 'मीन';
+    return 'अज्ञात';
+}
+
+// लाल किताब उपाय (राशीनुसार उदाहरण)
+function getLalKitabRemedies(rashi) {
+    const remediesMap = {
+        'मेष': ['सूर्य मजबूत करण्यासाठी रविवारी गूळ दान करा.', 'मंगळ शांत करण्यासाठी मसूर डाळ दान करा.'],
+        'वृषभ': ['शुक्र मजबूत करण्यासाठी शुक्रवारी दही दान करा.', 'चंद्रासाठी सोमवारी दूध अर्पण करा.'],
+        'मिथुन': ['बुध मजबूत करण्यासाठी बुधवारी मूग दान करा.', 'हिरव्या वस्तूंचे दान करा.'],
+        'कर्क': ['चंद्र शांत करण्यासाठी सोमवारी चांदी दान करा.', 'पाण्यात दूध टाकून स्नान करा.'],
+        'सिंह': ['सूर्य मजबूत करण्यासाठी रविवारी तांबे दान करा.', 'वडिलांचा आदर करा.'],
+        'कन्या': ['बुधासाठी बुधवारी हिरवे कापड दान करा.', 'गरीबांना अन्न दान करा.'],
+        'तूळ': ['शुक्रासाठी शुक्रवारी सफेद वस्तू दान करा.', 'स्त्रियांचा आदर करा.'],
+        'वृश्चिक': ['मंगळासाठी मंगळवारी लाल मसूर दान करा.', 'भावाचे भले करा.'],
+        'धनु': ['गुरूसाठी गुरुवारी हळद दान करा.', 'गुरुजनांचा आशीर्वाद घ्या.'],
+        'मकर': ['शनिसाठी शनिवारी तीळ दान करा.', 'मेहनतीचे काम करा.'],
+        'कुंभ': ['शनिसाठी शनिवारी काळी उडीद दान करा.', 'गरजूंना मदत करा.'],
+        'मीन': ['गुरूसाठी गुरुवारी पिवळे कापड दान करा.', 'नदीत दिवा लावा.']
+    };
+    return remediesMap[rashi] || ['नियमित पूजा करा.', 'गरजूंना दान करा.'];
+}
+
+// Gurdev AI ला संदेश पाठवा
+async function sendMessage() {
+    const msg = document.getElementById('userMessage').value.trim();
+    if (!msg) return;
+
+    // User message display
+    const chatBox = document.getElementById('chatBox');
+    chatBox.innerHTML += `<div class="user-message">${msg}</div>`;
+    document.getElementById('userMessage').value = '';
+
+    // Call backend AI endpoint
+    try {
+        const response = await fetch('http://localhost:3000/api/gurdev-ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: msg })
+        });
+        const data = await response.json();
+        chatBox.innerHTML += `<div class="bot-message">${data.reply}</div>`;
+    } catch (error) {
+        chatBox.innerHTML += `<div class="bot-message">सर्व्हरशी कनेक्ट होऊ शकले नाही. कृपया backend सुरू आहे का ते तपासा.</div>`;
+    }
+    chatBox.scrollTop = chatBox.scrollHeight;
+}

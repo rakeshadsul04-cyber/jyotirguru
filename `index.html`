@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lal Kitab कुंडली & Gurdev AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 Lal Kitab कुंडली</h1>
+            <p>ज्योतिष + Gurdev AI सहाय्यक</p>
+        </header>
+
+        <!-- कुंडली फॉर्म -->
+        <section class="card">
+            <h2>तुमची माहिती भरा</h2>
+            <div class="form-group">
+                <label>नाव</label>
+                <input type="text" id="name" placeholder="उदा. राहुल">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>जन्म तारीख</label>
+                    <input type="date" id="dob">
+                </div>
+                <div class="form-group">
+                    <label>जन्म वेळ</label>
+                    <input type="time" id="tob">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>जन्म ठिकाण</label>
+                <input type="text" id="pob" placeholder="उदा. पुणे">
+            </div>
+            <button onclick="generateKundli()">कुंडली बनवा</button>
+        </section>
+
+        <!-- कुंडली परिणाम -->
+        <section class="card" id="kundliResult" style="display:none;">
+            <h2>📜 तुमची कुंडली</h2>
+            <div id="kundliDetails"></div>
+            <h3>🧘 लाल किताब उपाय</h3>
+            <div id="remedies"></div>
+        </section>
+
+        <!-- Gurdev AI Chat -->
+        <section class="card">
+            <h2>💬 Gurdev AI ला विचारा</h2>
+            <div class="chat-box" id="chatBox">
+                <div class="bot-message">नमस्कार! मी Gurdev AI. तुमच्या कुंडलीबद्दल किंवा लाल किताब उपायांबद्दल विचारा.</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userMessage" placeholder="तुमचा प्रश्न लिहा...">
+                <button onclick="sendMessage()">पाठवा</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

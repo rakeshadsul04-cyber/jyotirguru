@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ज्योति गुरु - कुंडली आणि लाल किताब</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e58a40'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' fill='white'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <a class="brand" href="#" aria-label="ज्योति गुरु मुखपृष्ठ">
+        <span class="brand-mark">ॐ</span>
+        <span>
+          <strong>जन्मकुंडली निर्माता</strong>
+          <small>ज्योति गुरु</small>
+        </span>
+      </a>
+      <div class="hero-meta">
+        <span class="pill">लाहिरी अयनांश</span>
+        <span>लाल किताब उपाय</span>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <p>आध्यात्मिक मार्गदर्शन</p>
+      <h1>मराठी जन्मकुंडली<br><em>ऑनलाइन तयार करा</em></h1>
+      <div class="badges">
+        <span>☸ नक्षत्र विश्लेषण</span>
+        <span>⏳ विषोत्तरी दशा</span>
+        <span>🪬 लाल किताब उपाय</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <aside class="profile-panel" id="kundli">
+      <div class="panel-heading">
+        <span class="step-badge">१</span>
+        <div>
+          <p>तुमची जन्मपत्रिका</p>
+          <h1>कुंडली तपशील</h1>
+        </div>
+      </div>
+
+      <form id="kundliForm" novalidate>
+        <label for="name">पूर्ण नाव</label>
+        <input type="text" id="name" value="आदित्य शर्मा" placeholder="तुमचे नाव" required>
+
+        <label for="dob">जन्म तारीख</label>
+        <div class="date-wrap">
+          <input type="date" id="dob" value="1998-08-15" required>
+          <span aria-hidden="true">▦</span>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label for="tob">जन्म वेळ</label>
+            <input type="time" id="tob" value="06:30" required>
+          </div>
+          <div>
+            <label for="pob">जन्म ठिकाण</label>
+            <input type="text" id="pob" value="पुणे" placeholder="शहर" required>
+          </div>
+        </div>
+
+        <button class="generate-button" type="submit">
+          <span>कुंडली तयार करा</span>
+          <b>→</b>
+        </button>
+      </form>
+      <p id="formError" class="form-error" role="alert"></p>
+    </aside>
+
+    <section class="report-panel" aria-live="polite">
+      <div class="report-header">
+        <div>
+          <p>दैनिक दृष्टीक्षेप</p>
+          <h2 id="reportTitle">आदित्य शर्मांची कुंडली</h2>
+        </div>
+        <button class="share-button" type="button" id="shareButton" title="कुंडली सामायिक करा">↗ <span>शेअर</span></button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="chart">कुंडली</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="planets">ग्रह स्थिति</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="remedies">लाल किताब उपाय</button>
+      </div>
+
+      <div id="chartPanel" class="tab-panel active" role="tabpanel">
+        <div class="chart-and-summary">
+          <div class="kundli-chart" id="kundliChart" aria-label="दक्षिण भारतीय कुंडली चार्ट"></div>
+          <div class="summary">
+            <div class="rashi-card">
+              <div class="rashi-icon" id="rashiIcon">♌</div>
+              <div>
+                <small>राशी</small>
+                <strong id="rashiName">सिंह</strong>
+              </div>
+            </div>
+            <div class="rashi-card">
+              <div class="nakshatra-icon">☸</div>
+              <div>
+                <small>नक्षत्र</small>
+                <strong id="nakshatraName">मघा</strong>
+              </div>
+            </div>
+            <div class="fortune-card">
+              <div>
+                <small>भाग्य अंक</small>
+                <strong id="fortuneNumber">४</strong>
+              </div>
+              <span id="fortuneText">सकारात्मक</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="planet-strip" id="planetStrip"></div>
+      </div>
+
+      <div id="planetsPanel" class="tab-panel" role="tabpanel">
+        <div class="planet-grid" id="planetGrid"></div>
+      </div>
+
+      <div id="remediesPanel" class="tab-panel" role="tabpanel">
+        <div class="remedies-heading">
+          <div>
+            <p>लाल किताब मार्गदर्शन</p>
+            <h3>आजचे मुख्य उपाय</h3>
+          </div>
+          <span>शुभ साधक</span>
+        </div>
+        <div id="remedies" class="remedy-list"></div>
+      </div>
+    </section>
+
+    <aside class="ai-card" id="chat">
+      <div class="ai-title">
+        <span class="guru-avatar">ॐ</span>
+        <div>
+          <strong>गुरु AI</strong>
+          <small><i></i> ऑनलाइन</small>
+        </div>
+        <button type="button" id="chatReset" title="चॅट साफ करा">↻</button>
+      </div>
+      <div class="chat-box" id="chatBox">
+        <div class="bot-message">नमस्कार! कुंडली किंवा लाल किताब उपायांबद्दल मी तुम्हाला मार्गदर्शन करू शकतो.</div>
+      </div>
+      <div class="quick-actions">
+        <button type="button" data-question="आजचा शुभ उपाय काय आहे?">आजचा उपाय</button>
+        <button type="button" data-question="माझी ग्रह स्थिति सांगा">ग्रह स्थिति</button>
+      </div>
+      <form class="chat-input" id="chatForm">
+        <input type="text" id="userMessage" placeholder="तुमचा प्रश्न विचारा..." autocomplete="off">
+        <button type="submit" aria-label="पाठवा">➤</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
